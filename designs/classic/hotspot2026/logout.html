@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0a2a43" />
+<meta http-equiv="expires" content="-1" />
+<link rel="shortcut icon" href="./favicon.ico" />
+<link rel="stylesheet" href="./style.css" />
+<title>تم تسجيل الخروج | ميغا نت</title>
+<script>
+function openLogin(){
+  if(window.name!="hotspot_logout")return true;
+  open("$(link-login)","_blank","");window.close();return false;
+}
+</script>
+</head>
+<body class="live">
+<div class="page">
+<header class="top"><div class="brand"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M2.5 9a14 14 0 0 1 19 0"/><path d="M5.8 12.6a9.3 9.3 0 0 1 12.4 0"/><path d="M9 16a4.6 4.6 0 0 1 6 0"/><circle cx="12" cy="19.4" r="1.2" fill="currentColor"/></svg></span><div><b>ميغا نت</b><small>MegaNet</small></div></div></header>
+<main class="sheet">
+<h2>تم تسجيل الخروج</h2>
+<p class="sub">الحساب: <strong dir="ltr">$(username)</strong></p>
+<dl class="rows">
+<div><dt>عنوان IP</dt><dd>$(ip)</dd></div>
+<div><dt>عنوان MAC</dt><dd>$(mac)</dd></div>
+<div><dt>تحميل / رفع</dt><dd>$(bytes-in-nice) / $(bytes-out-nice)</dd></div>
+$(if session-time-left)
+<div><dt>مدة الاتصال / المتبقي</dt><dd>$(uptime) / $(session-time-left)</dd></div>
+$(else)
+<div><dt>مدة الاتصال</dt><dd>$(uptime)</dd></div>
+$(endif)
+$(if remain-bytes-total)
+<div><dt>الكوتا المتبقية</dt><dd>$(remain-bytes-total)</dd></div>
+$(endif)
+</dl>
+<form action="$(link-login)" method="post" name="login" onsubmit="return openLogin()">
+<button class="btn" type="submit">تسجيل الدخول مجدداً</button>
+</form>
+</main>
+<p class="foot">ميغا نت MegaNet</p>
+</div>
+</body>
+</html>

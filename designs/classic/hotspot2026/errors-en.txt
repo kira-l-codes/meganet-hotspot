@@ -1,0 +1,16 @@
+internal-error = خطأ داخلي ($(error-orig))
+config-error = خطأ في الإعدادات ($(error-orig))
+not-logged-in = أنت غير مسجّل الدخول (عنوان IP: $(ip))
+ippool-empty = تعذّر تعيين عنوان IP: لا توجد عناوين متاحة حالياً
+shutting-down = خدمة الهوتسبوت قيد الإيقاف
+user-session-limit = لا يُسمح بجلسات إضافية للمستخدم $(username)
+license-session-limit = تم بلوغ الحد الأقصى للجلسات ($(error-orig))
+wrong-mac-username = اسم المستخدم ($(username)) غير صالح: هذا الجهاز غير مسجّل لهذا الحساب
+chap-missing = لم يرسل المتصفح ردّ التحقق، أعد المحاولة وتأكد من تفعيل JavaScript
+invalid-username = اسم المستخدم أو كلمة المرور غير صحيحة
+invalid-mac = المستخدم $(username) غير مسموح له بالدخول من هذا الجهاز
+uptime-limit = المستخدم $(username) استنفد مدة الاشتراك
+traffic-limit = المستخدم $(username) استنفد حجم البيانات
+radius-timeout = خادم التحقق (RADIUS) لا يستجيب
+auth-in-progress = جارٍ التحقق من حسابك، أعد المحاولة بعد قليل
+radius-reply = $(error-orig)
