@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta http-equiv="refresh" content="2; url=$(link-orig)" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="shortcut icon" href="./favicon.ico" />
+    <meta http-equiv="expires" content="-1" />
+    <title>إعلان | ميغا نت</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script>
+      var popup = "";
+      function openOrig() {
+        if (window.focus) popup.focus();
+        location.href = unescape("$(link-orig-esc)");
+      }
+      function openAd() {
+        location.href = unescape("$(link-redirect-esc)");
+      }
+      function openAdvert() {
+        if (window.name != "hotspot_advert") {
+          popup = open("$(link-redirect)", "hotspot_advert", "");
+          setTimeout("openOrig()", 1000);
+          return;
+        }
+        setTimeout("openAd()", 1000);
+      }
+    </script>
+  </head>
+  <body class="live" onLoad="openAdvert()">
+    <div class="page">
+      <header class="top"><div class="brand"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M2.5 9a14 14 0 0 1 19 0"/><path d="M5.8 12.6a9.3 9.3 0 0 1 12.4 0"/><path d="M9 16a4.6 4.6 0 0 1 6 0"/><circle cx="12" cy="19.4" r="1.2" fill="currentColor"/></svg></span><div><b>ميغا نت</b><small>MegaNet</small></div></div></header>
+      <main class="sheet">
+        <h2>إعلان</h2>
+        <p class="sub">إذا لم يحدث شيء، <a href="$(link-redirect)" target="hotspot_advert">افتح الإعلان يدوياً</a>.</p>
+      </main>
+      <p class="foot">ميغا نت MegaNet</p>
+    </div>
+  </body>
+</html>

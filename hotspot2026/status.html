@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0a2a43" />
+<meta http-equiv="expires" content="-1" />
+<link rel="shortcut icon" href="./favicon.ico" />
+<link rel="stylesheet" href="./style.css" />
+<title>حالة الاتصال | ميغا نت</title>
+$(if refresh-timeout)
+<meta http-equiv="refresh" content="$(refresh-timeout-secs)" />
+$(endif)
+<script>
+$(if advert-pending == 'yes')
+var popup="";
+function focusAdvert(){if(window.focus)popup.focus();}
+function openAdvert(){popup=open("$(link-advert)","hotspot_advert","");setTimeout("focusAdvert()",1000);}
+$(endif)
+function openLogout(){
+  if(window.name!="hotspot_status")return true;
+  open("$(link-logout)","hotspot_logout","toolbar=0,location=0,directories=0,status=0,menubars=0,resizable=1,width=280,height=250");
+  window.close();return false;
+}
+</script>
+</head>
+<body class="live" $(if advert-pending == 'yes') onload="openAdvert()" $(endif)>
+<div class="page">
+<header class="top"><div class="brand"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M2.5 9a14 14 0 0 1 19 0"/><path d="M5.8 12.6a9.3 9.3 0 0 1 12.4 0"/><path d="M9 16a4.6 4.6 0 0 1 6 0"/><circle cx="12" cy="19.4" r="1.2" fill="currentColor"/></svg></span><div><b>ميغا نت</b><small>MegaNet</small></div></div></header>
+<main class="sheet">
+<h2>أنت متصل</h2>
+<p class="sub">الحساب: <strong dir="ltr">$(if login-by == 'trial')تجريبي$(elif login-by != 'mac')$(username)$(endif)</strong></p>
+<dl class="rows">
+<div><dt>عنوان IP</dt><dd>$(ip)</dd></div>
+<div><dt>تحميل / رفع</dt><dd>$(bytes-in-nice) / $(bytes-out-nice)</dd></div>
+$(if session-time-left)
+<div><dt>مدة الاتصال / المتبقي</dt><dd>$(uptime) / $(session-time-left)</dd></div>
+$(else)
+<div><dt>مدة الاتصال</dt><dd>$(uptime)</dd></div>
+$(endif)
+$(if blocked == 'yes')
+<div><dt>الحالة</dt><dd><a href="$(link-advert)" target="hotspot_advert">يلزم عرض الإعلان</a></dd></div>
+$(elif refresh-timeout)
+<div><dt>تحديث كل</dt><dd>$(refresh-timeout)</dd></div>
+$(endif)
+</dl>
+$(if login-by-mac != 'yes')
+<form action="$(link-logout)" name="logout" onsubmit="return openLogout()">
+<button class="btn alt" type="submit">تسجيل الخروج</button>
+</form>
+$(endif)
+</main>
+<p class="foot">ميغا نت MegaNet</p>
+</div>
+</body>
+</html>
